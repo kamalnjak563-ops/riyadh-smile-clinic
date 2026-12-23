@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عيادة أسنان في الرياض | ابتسامة هوليود، تقويم، زراعة — Riyadh Smile Clinic</title>
-<meta name="description" content="عيادة أسنان في الرياض: ابتسامة هوليود، تقويم الأسنان، وزراعة الأسنان. احجز موعدك عبر واتساب أو نموذج الحجز. Dental clinic in Riyadh: Hollywood smile, orthodontics and implants — book on WhatsApp.">
+<meta name="description" content="عيادة أسنان في الرياض: ابتسامة هوليود، تقويم الأسنان، وزراعة الأسنان. احجز موعدك من النموذج. Dental clinic in Riyadh: Hollywood smile, orthodontics and implants — book from the form.">
 <meta name="theme-color" content="#0f766e">
 <!--
   ============================================================
-  PLACEHOLDER 2 of 2 — DOMAIN
+  PLACEHOLDER — DOMAIN
   The domain RiyadhSmileClinic.com is not registered yet.
   When it is live, replace the canonical URL below with
-  https://riyadhsmileclinic.com/  (and keep the og:url the same).
+  https://riyadhsmileclinic.com/  (and keep og:url the same).
   Nothing else on the page depends on the domain.
   ============================================================
 -->
 <link rel="canonical" href="https://riyadhsmileclinic.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="أفضل عيادة أسنان في الرياض | ابتسامة هوليود، تقويم، زراعة">
-<meta property="og:description" content="احجز موعدك في دقيقة عبر واتساب: ابتسامة هوليود، تقويم الأسنان، وزراعة الأسنان في الرياض.">
+<meta property="og:description" content="احجز موعدك من النموذج: ابتسامة هوليود، تقويم الأسنان، وزراعة الأسنان في الرياض.">
 <meta property="og:url" content="https://riyadhsmileclinic.com/">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:locale:alternate" content="en_US">
@@ -26,7 +26,7 @@
   :root{
     --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
     --brand:#0f766e; --brand-dark:#0b5c55; --accent:#14b8a6;
-    --bg:#f6faf9; --card:#ffffff; --wa:#25d366; --wa-dark:#1da851;
+    --bg:#f6faf9; --card:#ffffff;
     --radius:16px;
   }
   *{box-sizing:border-box}
@@ -52,8 +52,8 @@
   .hero p.sub{margin:0 0 20px;font-size:16.5px;color:var(--muted)}
   .cta-row{display:flex;flex-wrap:wrap;gap:10px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 20px;font-size:15.5px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:50px}
-  .btn-wa{background:var(--wa);color:#08251a}
-  .btn-wa:active{background:var(--wa-dark)}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:active{background:var(--brand-dark)}
   .btn-ghost{background:#fff;color:var(--brand);border-color:var(--brand)}
   .btn-ghost:active{background:#eef7f5}
   .micro{margin:12px 0 0;font-size:13px;color:var(--muted)}
@@ -79,14 +79,13 @@
   .note{font-size:12.5px;color:var(--muted);margin:12px 0 0}
   .notice{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;font-size:14px;display:none}
   .notice.show{display:block}
+  .notice.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+  .notice.err{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+  /* honeypot: invisible to people, visible to bots */
+  .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
   /* footer */
-  footer{padding:26px 0 90px;color:var(--muted);font-size:13px;text-align:center}
+  footer{padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
   footer p{margin:6px 0}
-  /* sticky mobile bar */
-  .bar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:#fffffff2;border-top:1px solid var(--line);backdrop-filter:blur(6px);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-  .bar-in{display:flex;gap:10px;max-width:760px;margin:0 auto}
-  .bar .btn{flex:1;padding:12px 14px;min-height:46px;font-size:15px}
-  @media(min-width:760px){.bar{display:none}footer{padding-bottom:26px}}
 </style>
 </head>
 <body>
@@ -112,16 +111,16 @@
          data-ar="ابتسامة هوليود، تقويم الأسنان، وزراعة الأسنان. احجز موعدك في دقيقة واحدة."
          data-en="Hollywood smile, orthodontics and dental implants. Book your appointment in a minute.">ابتسامة هوليود، تقويم الأسنان، وزراعة الأسنان. احجز موعدك في دقيقة واحدة.</p>
       <div class="cta-row">
-        <a class="btn btn-wa" id="waHero" href="#" data-ar="احجز عبر واتساب" data-en="Book on WhatsApp">احجز عبر واتساب</a>
-        <a class="btn btn-ghost" href="#booking" data-ar="نموذج الحجز" data-en="Booking form">نموذج الحجز</a>
+        <a class="btn btn-primary" href="#booking" data-ar="احجز موعدك" data-en="Book your appointment">احجز موعدك</a>
+        <a class="btn btn-ghost" href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
       </div>
       <p class="micro"
-         data-ar="بنرد على واتساب في أوقات العمل، والموعد بيتأكد قبل ما تيجي."
-         data-en="We reply on WhatsApp during working hours, and every appointment is confirmed before you come.">بنرد على واتساب في أوقات العمل، والموعد بيتأكد قبل ما تيجي.</p>
+         data-ar="بنرد في أوقات العمل، والموعد بيتأكد قبل ما تيجي."
+         data-en="We reply during working hours, and every appointment is confirmed before you come.">بنرد في أوقات العمل، والموعد بيتأكد قبل ما تيجي.</p>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="services">
     <div class="wrap">
       <h2 data-ar="الخدمات" data-en="Services">الخدمات</h2>
       <div class="cards">
@@ -149,7 +148,7 @@
       <h2 data-ar="إزاي بيتم الحجز" data-en="How booking works">إزاي بيتم الحجز</h2>
       <ol class="steps">
         <li><b>1</b><span data-ar="تبعت اسمك ورقمك ونوع الخدمة من النموذج تحت." data-en="Send your name, mobile number and the service from the form below.">تبعت اسمك ورقمك ونوع الخدمة من النموذج تحت.</span></li>
-        <li><b>2</b><span data-ar="بنتواصل معاك على واتساب ونأكد الميعاد المناسب ليك." data-en="We contact you on WhatsApp and confirm a time that suits you.">بنتواصل معاك على واتساب ونأكد الميعاد المناسب ليك.</span></li>
+        <li><b>2</b><span data-ar="بنتواصل معاك على الرقم اللي كتبته ونأكد الميعاد المناسب ليك." data-en="We contact you on the number you gave us and confirm a time that suits you.">بنتواصل معاك على الرقم اللي كتبته ونأكد الميعاد المناسب ليك.</span></li>
         <li><b>3</b><span data-ar="تيجي للعيادة، وبعد الفحص بنحدد خطة العلاج والسعر." data-en="You come to the clinic; after the examination we set the treatment plan and the price.">تيجي للعيادة، وبعد الفحص بنحدد خطة العلاج والسعر.</span></li>
       </ol>
     </div>
@@ -159,7 +158,16 @@
     <div class="wrap">
       <h2 data-ar="احجز موعدك" data-en="Book your appointment">احجز موعدك</h2>
       <div class="form-card">
-        <form id="bookForm" novalidate>
+        <form id="bookForm" action="https://formsubmit.co/kamalnjak563@gmail.com" method="POST" novalidate>
+          <!-- form relay: FormSubmit. Change the address here (and in FORM_ENDPOINT below) if the inbox changes. -->
+          <input type="hidden" name="_subject" value="طلب حجز جديد — Riyadh Smile Clinic">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <!-- honeypot: bots fill this, people never see it -->
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="_honey" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div class="field">
             <label for="name" data-ar="الاسم" data-en="Name">الاسم</label>
             <input id="name" name="name" type="text" autocomplete="name" required
@@ -179,12 +187,12 @@
               <option value="استشارة عامة" data-ar="استشارة عامة" data-en="General consultation">استشارة عامة</option>
             </select>
           </div>
-          <button class="btn btn-wa submit" type="submit"
-                  data-ar="أرسل الطلب على واتساب" data-en="Send the request on WhatsApp">أرسل الطلب على واتساب</button>
+          <button class="btn btn-primary submit" id="submitBtn" type="submit"
+                  data-ar="أرسل طلب الحجز" data-en="Send the booking request">أرسل طلب الحجز</button>
           <div class="notice" id="notice" role="status" aria-live="polite"></div>
           <p class="note"
-             data-ar="بالضغط على الزر هيتفتح واتساب برسالة فيها بياناتك، وأنت اللي بتبعتها. البيانات مش بتتخزن على الصفحة."
-             data-en="The button opens WhatsApp with a message containing your details, and you send it yourself. Nothing is stored on this page.">بالضغط على الزر هيتفتح واتساب برسالة فيها بياناتك، وأنت اللي بتبعتها. البيانات مش بتتخزن على الصفحة.</p>
+             data-ar="بياناتك بتوصل على بريد العيادة مباشرة، ومش بتتخزن على الصفحة."
+             data-en="Your details go straight to the clinic's inbox and are not stored on this page.">بياناتك بتوصل على بريد العيادة مباشرة، ومش بتتخزن على الصفحة.</p>
         </form>
       </div>
       <p class="note"
@@ -197,80 +205,74 @@
 <footer>
   <div class="wrap">
     <p>Riyadh Smile Clinic — <span data-ar="الرياض، المملكة العربية السعودية" data-en="Riyadh, Saudi Arabia">الرياض، المملكة العربية السعودية</span></p>
-    <p id="waLine"></p>
   </div>
 </footer>
 
-<div class="bar">
-  <div class="bar-in">
-    <a class="btn btn-wa" id="waBar" href="#" data-ar="واتساب" data-en="WhatsApp">واتساب</a>
-    <a class="btn btn-ghost" href="#booking" data-ar="احجز موعد" data-en="Book now">احجز موعد</a>
-  </div>
-</div>
-
 <script>
 /* ============================================================
-   PLACEHOLDER 1 of 2 — WHATSAPP NUMBER  (the one thing to edit here)
-   Put the clinic's WhatsApp number below: digits only, with the
-   country code, no + and no spaces. Example: "966501234567"
-   Until it is set, the WhatsApp buttons show a notice instead of
-   opening a broken chat. Nothing else needs changing.
+   FORM RELAY — the one thing to edit here if the inbox changes.
+   FormSubmit delivers each submission to this address.
+   The first submission triggers a one-time activation email;
+   submissions only start arriving after that link is clicked.
    ============================================================ */
-var WHATSAPP_NUMBER = "PLACEHOLDER_WHATSAPP_NUMBER";
+var FORM_EMAIL = "kamalnjak563@gmail.com";
+var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + FORM_EMAIL;
 
 var lang = "ar";
 var langBtn = document.getElementById("langBtn");
 var notice = document.getElementById("notice");
+var form = document.getElementById("bookForm");
+var submitBtn = document.getElementById("submitBtn");
 var T = {
   ar: {
-    missing: "رقم واتساب العيادة لسه مش متظبط. ابعتهولنا وإحنا نظبطه في دقيقة.",
     fill: "اكتب اسمك ورقم الموبايل الأول.",
-    hello: "طلب حجز موعد",
-    name: "الاسم",
-    phone: "الموبايل",
-    service: "الخدمة",
-    waLabel: "واتساب: "
+    sending: "بيتبعت...",
+    ok: "وصلنا طلبك. هنتواصل معاك على رقمك في أقرب وقت.",
+    err: "حصلت مشكلة والإرسال متمش. جرب تاني بعد شوية.",
+    btn: "أرسل طلب الحجز"
   },
   en: {
-    missing: "The clinic WhatsApp number is not set yet.",
     fill: "Please enter your name and mobile number first.",
-    hello: "Appointment request",
-    name: "Name",
-    phone: "Mobile",
-    service: "Service",
-    waLabel: "WhatsApp: "
+    sending: "Sending...",
+    ok: "We got your request. We will contact you on your number shortly.",
+    err: "Something went wrong and the request was not sent. Please try again.",
+    btn: "Send the booking request"
   }
 };
 
-function waReady() { return /^[0-9]{8,15}$/.test(String(WHATSAPP_NUMBER)); }
-
-function waLink(text) {
-  return "https://wa.me/" + String(WHATSAPP_NUMBER).replace(/[^0-9]/g, "") + "?text=" + encodeURIComponent(text);
-}
-
-function showNotice(msg) {
+function showNotice(msg, kind) {
   notice.textContent = msg;
-  notice.classList.add("show");
+  notice.className = "notice show" + (kind ? " " + kind : "");
   notice.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 
-document.getElementById("waHero").addEventListener("click", function (e) {
-  if (!waReady()) { e.preventDefault(); showNotice(T[lang].missing); }
-});
-document.getElementById("waBar").addEventListener("click", function (e) {
-  if (!waReady()) { e.preventDefault(); showNotice(T[lang].missing); }
-});
-
-document.getElementById("bookForm").addEventListener("submit", function (e) {
+form.addEventListener("submit", function (e) {
   e.preventDefault();
   var name = document.getElementById("name").value.trim();
   var phone = document.getElementById("phone").value.trim();
   var serviceEl = document.getElementById("service");
   var service = serviceEl.options[serviceEl.selectedIndex].getAttribute("data-" + lang) || serviceEl.value;
   if (!name || !phone) { showNotice(T[lang].fill); return; }
-  if (!waReady()) { showNotice(T[lang].missing); return; }
-  var msg = T[lang].hello + "\n" + T[lang].name + ": " + name + "\n" + T[lang].phone + ": " + phone + "\n" + T[lang].service + ": " + service;
-  window.open(waLink(msg), "_blank", "noopener");
+  submitBtn.disabled = true;
+  submitBtn.textContent = T[lang].sending;
+  var data = new FormData(form);
+  data.set("service", service);
+  fetch(FORM_ENDPOINT, {
+    method: "POST",
+    body: data,
+    headers: { "Accept": "application/json" }
+  }).then(function (r) { return r.json().catch(function () { return {}; }); })
+    .then(function () {
+      showNotice(T[lang].ok, "ok");
+      form.reset();
+    })
+    .catch(function () {
+      showNotice(T[lang].err, "err");
+    })
+    .then(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = T[lang].btn;
+    });
 });
 
 function applyLang(next) {
@@ -292,10 +294,8 @@ function applyLang(next) {
   document.title = next === "ar"
     ? "عيادة أسنان في الرياض | ابتسامة هوليود، تقويم، زراعة — Riyadh Smile Clinic"
     : "Dental Clinic in Riyadh | Hollywood Smile, Orthodontics, Implants — Riyadh Smile Clinic";
-  notice.classList.remove("show");
-  document.getElementById("waLine").textContent = waReady()
-    ? T[next].waLabel + "+" + String(WHATSAPP_NUMBER).replace(/[^0-9]/g, "")
-    : "";
+  notice.className = "notice";
+  notice.textContent = "";
 }
 
 langBtn.addEventListener("click", function () { applyLang(lang === "ar" ? "en" : "ar"); });
