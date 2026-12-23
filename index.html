@@ -163,6 +163,8 @@
           <input type="hidden" name="_subject" value="طلب حجز جديد — Riyadh Smile Clinic">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
+          <!-- where the visitor lands after sending; set by the script to this page + ?sent=1 -->
+          <input type="hidden" name="_next" id="nextField" value="">
           <!-- honeypot: bots fill this, people never see it -->
           <div class="hp" aria-hidden="true">
             <label for="company">Company</label>
@@ -211,12 +213,12 @@
 <script>
 /* ============================================================
    FORM RELAY — the one thing to edit here if the inbox changes.
-   FormSubmit delivers each submission to this address.
+   The form posts to FormSubmit, which emails each submission to
+   the address in the form's action attribute below.
    The first submission triggers a one-time activation email;
    submissions only start arriving after that link is clicked.
    ============================================================ */
 var FORM_EMAIL = "kamalnjak563@gmail.com";
-var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + FORM_EMAIL;
 
 var lang = "ar";
 var langBtn = document.getElementById("langBtn");
@@ -246,33 +248,20 @@ function showNotice(msg, kind) {
   notice.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 
+/* the visitor comes back to this same page with ?sent=1 after sending */
+var nextField = document.getElementById("nextField");
+if (nextField) { nextField.value = location.origin + location.pathname + "?sent=1"; }
+
 form.addEventListener("submit", function (e) {
-  e.preventDefault();
   var name = document.getElementById("name").value.trim();
   var phone = document.getElementById("phone").value.trim();
   var serviceEl = document.getElementById("service");
   var service = serviceEl.options[serviceEl.selectedIndex].getAttribute("data-" + lang) || serviceEl.value;
-  if (!name || !phone) { showNotice(T[lang].fill); return; }
+  if (!name || !phone) { e.preventDefault(); showNotice(T[lang].fill); return; }
+  /* let the browser post the form; FormSubmit answers and sends the visitor back here */
+  serviceEl.value = serviceEl.options[serviceEl.selectedIndex].value;
   submitBtn.disabled = true;
   submitBtn.textContent = T[lang].sending;
-  var data = new FormData(form);
-  data.set("service", service);
-  fetch(FORM_ENDPOINT, {
-    method: "POST",
-    body: data,
-    headers: { "Accept": "application/json" }
-  }).then(function (r) { return r.json().catch(function () { return {}; }); })
-    .then(function () {
-      showNotice(T[lang].ok, "ok");
-      form.reset();
-    })
-    .catch(function () {
-      showNotice(T[lang].err, "err");
-    })
-    .then(function () {
-      submitBtn.disabled = false;
-      submitBtn.textContent = T[lang].btn;
-    });
 });
 
 function applyLang(next) {
@@ -300,6 +289,10 @@ function applyLang(next) {
 
 langBtn.addEventListener("click", function () { applyLang(lang === "ar" ? "en" : "ar"); });
 applyLang("ar");
+
+if (location.search.indexOf("sent=1") > -1) {
+  showNotice(T[lang].ok, "ok");
+}
 </script>
 </body>
 </html>
